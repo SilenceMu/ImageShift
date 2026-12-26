@@ -24,7 +24,7 @@ ImageShift 可以把手机相册里的 JPG 批量转为 HEIC，也可以将 HEIC
 
 ## JPG → HEIC
 
-![Windows 版 JPG 转 HEIC 队列、画质和预检设置](to-heic.png)
+![Windows 版 JPG 转 HEIC 队列、画质和预检设置](to-heic.png?v=3.1)
 
 Windows 默认 Q65，最低节省 10%。另外可选 Q50、Q75 和严格无损。严格无损会核对解码后的 RGB 像素，文件可能显著变大，也无法恢复 JPEG 原始码流。Android 使用手机编码器，提供 88、95、100 三档，均为有损编码，质量刻度与桌面版不同。
 
