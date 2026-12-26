@@ -1,9 +1,9 @@
 <div align="center">
-  <img src="./imageshift-mark.png" width="104" alt="ImageShift">
+  <img src="assets/imageshift-mark.png" width="104" alt="ImageShift">
   <h1>ImageShift</h1>
   <p><strong>在 Windows 和 Android 上离线批量转换 JPG ⇄ HEIC</strong></p>
   <p>Offline JPG ⇄ HEIC conversion with EXIF preservation and OPPO HDR support.</p>
-  <p><a href="https://github.com/SilenceMu/ImageShift/releases/latest">下载最新版</a> · <a href="#快速开始">快速开始</a> · <a href="BUILD.md">从源码构建</a> · <a href="https://github.com/SilenceMu/ImageShift/issues">反馈问题</a></p>
+  <p><a href="https://github.com/SilenceMu/ImageShift/releases/latest">下载最新版</a> · <a href="#快速开始">快速开始</a> · <a href="docs/BUILD.md">从源码构建</a> · <a href="https://github.com/SilenceMu/ImageShift/issues">反馈问题</a></p>
 </div>
 
 ImageShift 可以把手机相册里的 JPG 批量转为 HEIC，也可以将 HEIC 转为更便于分享的 JPG。转换在本机完成，开始前会统计可处理的照片，并列出实况、同名冲突和其他无法处理的项目。
@@ -24,13 +24,13 @@ ImageShift 可以把手机相册里的 JPG 批量转为 HEIC，也可以将 HEIC
 
 ## JPG → HEIC
 
-![Windows 版 JPG 转 HEIC 队列、画质和预检设置](to-heic.png?v=3.1)
+![Windows 版 JPG 转 HEIC 队列、画质和预检设置](docs/screenshots/to-heic.png)
 
 Windows 默认 Q65，最低节省 10%。另外可选 Q50、Q75 和严格无损。严格无损会核对解码后的 RGB 像素，文件可能显著变大，也无法恢复 JPEG 原始码流。Android 使用手机编码器，提供 88、95、100 三档，均为有损编码，质量刻度与桌面版不同。
 
 ## HEIC → JPG
 
-![Windows 版 HEIC 转 JPG 的逐张变化率与汇总](to-jpg.png)
+![Windows 版 HEIC 转 JPG 的逐张变化率与汇总](docs/screenshots/to-jpg.png)
 
 JPG 默认 Q95。**变化率 =（输出大小 − 原大小）÷ 原大小 × 100%**，正值表示增大。总体变化率按成功照片的总字节数计算。两张截图来自 Windows 界面，使用演示文件名、路径和数据。
 
@@ -45,8 +45,17 @@ JPG 默认 Q95。**变化率 =（输出大小 − 原大小）÷ 原大小 × 10
 
 Windows 的源目录、输出目录和备份目录须彼此独立，备份与源目录在同一磁盘。转换会保持相对路径，输出 CSV 报告。Android 每批在所选目录下新建带时间戳的输出文件夹，重复运行可能产生重复结果。
 
+## 项目结构
+
+| 目录 | 内容 |
+| --- | --- |
+| [windows/](windows/) | 桌面端源码、Python 依赖与 EXE 打包脚本 |
+| [android/](android/) | Android 源码、JNI、资源和 APK 构建脚本 |
+| [assets/](assets/) | 双平台共用图标与首页缩略图 |
+| [docs/](docs/) | 构建指南、界面截图与第三方许可 |
+
 ## 贡献与许可
 
 提交问题时请附版本、机型、系统版本、转换方向和复现步骤。请勿直接公开带有定位或私人内容的原片、日志和密钥。
 
-ImageShift 原创源码采用 [MIT 许可证](LICENSE)。依赖及其二进制文件保留各自许可，详见 [第三方声明](THIRD_PARTY.md) 和 [许可文本](NOTICES.txt)。
+ImageShift 原创源码采用 [MIT 许可证](LICENSE)。依赖及其二进制文件保留各自许可，详见 [第三方声明](docs/THIRD_PARTY.md) 和 [许可文本](docs/NOTICES.txt)。
