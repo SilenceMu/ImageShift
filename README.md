@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="logo.png" width="104" alt="ImageShift">
+  <img src="./imageshift-mark.png" width="104" alt="ImageShift">
   <h1>ImageShift</h1>
   <p><strong>在 Windows 和 Android 上离线批量转换 JPG ⇄ HEIC</strong></p>
   <p>Offline JPG ⇄ HEIC conversion with EXIF preservation and OPPO HDR support.</p>
