@@ -4,7 +4,8 @@ from PySide6.QtCore import Qt,QThread,Signal,QSize,QTimer
 from PySide6.QtGui import QIcon,QPixmap,QImage,QFont,QColor,QPainter,QPen,QLinearGradient,QBrush
 import sys,csv,random,datetime,threading
 
-ASSET=Path(__file__).resolve().parent
+BASE = Path(__file__).resolve().parent
+ASSET = (BASE if getattr(sys, 'frozen', False) else BASE.parent) / 'assets'
 MODES=[{'高画质   ·   Q65':65,'精细   ·   Q75':75,'均衡   ·   Q50':50,'严格无损   ·   RGB':-1},
        {'高画质   ·   Q95':95,'精细   ·   Q100':100,'均衡   ·   Q88':88}]
 STYLE="""

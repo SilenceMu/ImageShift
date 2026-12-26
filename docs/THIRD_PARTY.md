@@ -1,6 +1,6 @@
 # Third-party notices
 
-The MIT license in LICENSE covers original ImageShift source. It does not replace the licenses of the following dependencies or apply to the entire binary bundle. See [NOTICES.txt](NOTICES.txt) for license texts.
+The MIT license in [LICENSE](../LICENSE) covers original ImageShift source. It does not replace the licenses of the following dependencies or apply to the entire binary bundle. See [NOTICES.txt](NOTICES.txt) for license texts.
 
 | Component | Upstream sources and license information |
 | --- | --- |

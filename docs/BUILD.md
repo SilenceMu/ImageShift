@@ -1,6 +1,6 @@
 # 从源码构建
 
-以下步骤以 Windows x64 和 PowerShell 7 为例。在本仓库根目录执行。签名私钥、测试相册和第三方工具链不在仓库中。
+以下步骤以 Windows x64 和 PowerShell 7 为例。在本仓库根目录执行。两个平台的构建产物都保存在仓库根目录，临时文件存放在 work/ 下。签名私钥、测试相册和第三方工具链不在仓库中。
 
 ## Windows
 
@@ -9,10 +9,10 @@
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python app.py --self-test
-python app.py
-.\build.cmd
+python -m pip install -r windows/requirements.txt
+python windows/app.py --self-test
+python windows/app.py
+.\windows\build.cmd
 .\ImageShift-3.1.exe --self-test
 ```
 
@@ -20,7 +20,7 @@ python app.py
 
 ## Android ARM64
 
-使用 JDK 17、Android SDK Platform 35、Build Tools 35.0.0、AndroidX HeifWriter 1.1.0 与 Zig 0.13.0 的 Clang。脚本直接调用 aapt2、javac、D8、zipalign 和 apksigner。按下表放置工具，或修改 build.ps1 开头的路径以匹配现有环境。
+使用 JDK 17、Android SDK Platform 35、Build Tools 35.0.0、AndroidX HeifWriter 1.1.0 与 Zig 0.13.0 的 Clang。脚本直接调用 aapt2、javac、D8、zipalign 和 apksigner。按下表放置工具，或修改 android/build.ps1 开头的路径以匹配现有环境。
 
 | 位置 | 内容 |
 | --- | --- |
@@ -32,7 +32,7 @@ python app.py
 
 ```powershell
 py -3.12 -m pip install --target work/android/compiler ziglang==0.13.0
-.\build.ps1
+.\android\build.ps1
 ```
 
 首次构建在 .android-signing 下生成本地签名和 Windows 用户绑定的加密口令。不要提交此目录或将它与安装包一起分享。自行签名的 APK 无法覆盖安装项目发布者的签名包。输出文件为 ImageShift-3.1.1-arm64-v8a.apk。
@@ -41,10 +41,10 @@ py -3.12 -m pip install --target work/android/compiler ziglang==0.13.0
 
 | 文件 | 职责 |
 | --- | --- |
-| app.py / engine.py | 桌面 UI、预检、HEIC 编码、像素和元数据回读 |
-| oppo.py / reverse.py | OPPO 私有索引、增益图与 MPF 双图 JPEG |
-| Main.java / Meta.java | Android 系统文件夹选择器、编解码和元数据 |
-| scan.c / jni_md.h | ARM64 实况与 HDR 标记检测 |
-| AndroidManifest.xml / colors.xml / ic_launcher.xml | Android 配置与启动图标 |
+| windows/app.py / windows/engine.py | 桌面 UI、预检、HEIC 编码、像素和元数据回读 |
+| windows/oppo.py / windows/reverse.py | OPPO 私有索引、增益图与 MPF 双图 JPEG |
+| android/src/Main.java / android/src/Meta.java | Android 系统文件夹选择器、编解码和元数据 |
+| android/jni/scan.c / android/jni/jni_md.h | ARM64 实况与 HDR 标记检测 |
+| android/AndroidManifest.xml / android/res/ / assets/logo.png | Android 配置与启动图标 |
 
 不同 HEIC 编码器可能输出不同的文件大小。请勿把预检成功、读取到增益图或 SDR 指标等同于手机已正确显示 HDR。

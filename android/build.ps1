@@ -1,16 +1,16 @@
 $ErrorActionPreference='Stop'
-$project=$PSScriptRoot
+$project=Split-Path -Parent $PSScriptRoot
 Set-Location (Join-Path $project 'work/android')
 $bin='./jdk17.0.21_1/bin'
 $tools='./android-15'
 function Check-NativeResult {if($LASTEXITCODE -ne 0){throw "命令失败，代码 $LASTEXITCODE"}}
 New-Item -ItemType Directory -Force classes,dex,include,lib/arm64-v8a | Out-Null
 New-Item -ItemType Directory -Force res/drawable-nodpi,res/values,res/mipmap-anydpi-v26 | Out-Null
-Copy-Item ../../logo.png res/drawable-nodpi/
-Copy-Item ../../ic_launcher.xml res/mipmap-anydpi-v26/
-Copy-Item ../../colors.xml res/values/
+Copy-Item ../../assets/logo.png res/drawable-nodpi/
+Copy-Item ../../android/res/mipmap-anydpi-v26/ic_launcher.xml res/mipmap-anydpi-v26/
+Copy-Item ../../android/res/values/colors.xml res/values/
 Copy-Item "$bin/../include/jni.h" include
-Copy-Item ../../scan.c,../../jni_md.h include
+Copy-Item ../../android/jni/scan.c,../../android/jni/jni_md.h include
 Set-Content include/stdio.h -Value '' -Encoding ascii
 & ./compiler/ziglang/zig.exe clang -cc1 -triple aarch64-unknown-linux-android30 -emit-obj -O2 -mrelocation-model pic -ffreestanding -I include -I compiler/ziglang/lib/include include/scan.c -o scan.o
 Check-NativeResult
@@ -18,9 +18,9 @@ Check-NativeResult
 Check-NativeResult
 & "$tools/aapt2.exe" compile --dir res -o resources.zip
 Check-NativeResult
-& "$tools/aapt2.exe" link -I android-35/android.jar --manifest ../../AndroidManifest.xml --java gen -o shell.apk resources.zip
+& "$tools/aapt2.exe" link -I android-35/android.jar --manifest ../../android/AndroidManifest.xml --java gen -o shell.apk resources.zip
 Check-NativeResult
-& "$bin/javac.exe" -encoding UTF-8 --release 11 -classpath 'android-35/android.jar;classes.jar' -d classes gen/cn/shiguang/local/R.java ../../Meta.java ../../Main.java
+& "$bin/javac.exe" -encoding UTF-8 --release 11 -classpath 'android-35/android.jar;classes.jar' -d classes gen/cn/shiguang/local/R.java ../../android/src/Meta.java ../../android/src/Main.java
 Check-NativeResult
 & "$bin/jar.exe" --create --file program.jar -C classes .
 Check-NativeResult
@@ -57,4 +57,3 @@ Check-NativeResult
 Check-NativeResult
 & "$tools/aapt.exe" dump badging $apk | Select-String 'package:|sdkVersion|native-code|uses-permission|application-label:|launchable-activity:'
 Check-NativeResult
-
